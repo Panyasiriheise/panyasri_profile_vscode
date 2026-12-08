@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | Panyasri</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #ffffff;
+      font-family: 'Kanit', sans-serif;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.78)),
+        url("background.webp") center center / cover fixed no-repeat;
+      background-color: #090709;
+    }
+
+    .container {
+      width: min(1000px, 92%);
+      margin: auto;
+      padding: 28px 0 45px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      
+    }
+
+    .red-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ed1738;
+      box-shadow: 0 0 15px #ed1738;
+    }
+
+    .profile-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(25px, 6vw, 60px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 25px;
+      background: rgba(10, 7, 10, .78);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 25px 70px rgba(0,0,0,.45);
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      top: -130px;
+      right: -100px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: #e5092b;
+      opacity: .75;
+      filter: blur(2px);
+    }
+
+    .eyebrow {
+      position: relative;
+      color: #ff526b;
+      font: 700 12px 'Montserrat', sans-serif;
+      letter-spacing: 4px;
+    }
+
+    h1 {
+      position: relative;
+      margin: 18px 0 8px;
+      font-size: clamp(32px, 6vw, 58px);
+      line-height: 1.3;
+      font-weight: 600;
+    }
+
+    .english-name {
+      position: relative;
+      color: #d9cfd2;
+      font: 600 clamp(12px, 2vw, 16px) 'Montserrat', sans-serif;
+      letter-spacing: 1px;
+      overflow-wrap: anywhere;
+    }
+
+    .chinese-name {
+      position: relative;
+      display: inline-block;
+      margin-top: 20px;
+      padding: 7px 17px;
+      border: 1px solid rgba(237, 23, 56, .8);
+      border-radius: 30px;
+      background: rgba(237, 23, 56, .16);
+      font-size: 20px;
+      letter-spacing: 5px;
+    }
+
+    .intro {
+      position: relative;
+      max-width: 650px;
+      margin: 25px 0 32px;
+      color: #e4dcde;
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 28px 0 15px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .section-title::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, #ffffff66, transparent);
+    }
+
+    .section-title span {
+      color: #c7b9be;
+      font: 600 10px 'Montserrat', sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .info-box {
+      min-height: 100px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 15px;
+      background: rgba(255,255,255,.08);
+    }
+
+    .info-label {
+      display: block;
+      margin-bottom: 9px;
+      color: #cfc3c7;
+      font-size: 12px;
+    }
+
+    .info-value {
+      font: 700 24px 'Montserrat', sans-serif;
+    }
+
+    .info-value small {
+      color: #ddd2d6;
+      font: 400 12px 'Kanit', sans-serif;
+    }
+
+    .birthday {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .birthday-icon {
+      color: #ff526b;
+      font-size: 27px;
+    }
+
+    .birthday .info-value {
+      font-size: 20px;
+    }
+
+    .hobbies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hobby {
+      padding: 9px 16px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 30px;
+      background: rgba(255,255,255,.08);
+      font-size: 14px;
+    }
+
+    .hobby.highlight {
+      border-color: #ed1738;
+      background: rgba(237,23,56,.2);
+    }
+
+    footer {
+      padding-top: 24px;
+      color: rgba(255,255,255,.75);
+      text-align: center;
+      font: 10px 'Montserrat', sans-serif;
+      letter-spacing: 3px;
+    }
+
+    @media (max-width: 650px) {
+      body { background-attachment: scroll; }
+      .container { width: 94%; padding-top: 15px; }
+      header { font-size: 9px; letter-spacing: 1px; }
+      .profile-card { padding: 27px 19px; border-radius: 20px; }
+      .info-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .info-box { min-height: 90px; padding: 14px; }
+      .intro { font-size: 14px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="brand"><span class="red-dot"></span> MY PROFILE</div>
+      <div>INTRODUCING MYSELF</div>
+    </header>
+
+    <main class="profile-card">
+      <div class="eyebrow">HELLO, NICE TO MEET YOU</div>
+
+      <h1>นายปัญญาสิริย์<br>เกียรติภูมิวรากูล</h1>
+      <p class="english-name">PANYASRI KAITTIPHUMVARAKUN</p>
+      <div class="chinese-name" lang="zh">华智熙</div>
+
+      <p class="intro">
+        สวัสดีครับ ผมปัญญาสิริย์ ยินดีที่ได้แนะนำตัวครับ
+        ผมชื่นชอบการพัฒนาตัวเอง การออกกำลังกาย
+        และการฝึกฝนศิลปะการต่อสู้ โดยเฉพาะกีฬายูยิตสูและ Brazilian Jiu-Jitsu
+      </p>
+
+      <h2 class="section-title">ข้อมูลส่วนตัว <span>ABOUT ME</span></h2>
+      <div class="info-grid">
+        <div class="info-box">
+          <span class="info-label">อายุ / AGE</span>
+          <div class="info-value">21 <small>ปี</small></div>
+        </div>
+        <div class="info-box">
+          <span class="info-label">น้ำหนัก / WEIGHT</span>
+          <div class="info-value">85 <small>kg</small></div>
+        </div>
+        <div class="info-box">
+          <span class="info-label">ส่วนสูง / HEIGHT</span>
+          <div class="info-value">178 <small>cm</small></div>
+        </div>
+        <div class="info-box">
+          <span class="info-label">กรุ๊ปเลือด / BLOOD</span>
+          <div class="info-value">A</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">วันเกิด <span>DATE OF BIRTH</span></h2>
+      <div class="info-box birthday">
+        <span class="birthday-icon">✦</span>
+        <div>
+          <span class="info-label">เกิดเมื่อวันที่</span>
+          <div class="info-value">05 / 05 / 2005</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">งานอดิเรกและความสนใจ <span>HOBBIES</span></h2>
+      <div class="hobbies">
+        <span class="hobby highlight">Jiu-Jitsu</span>
+        <span class="hobby highlight">Brazilian Jiu-Jitsu (BJJ)</span>
+        <span class="hobby">MMA</span>
+        <span class="hobby">Martial Arts</span>
+        <span class="hobby">Athlete</span>
+      </div>
+    </main>
+
+    <footer>DISCIPLINE · RESPECT · KEEP IMPROVING</footer>
+  </div>
+</body>
+</html>
